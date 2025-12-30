@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: rtsp-ffmpeg-service
+    runtime: docker        # <-- Obligatoire, indique que c'est un service docker
+    plan: free
+    envVars:
+      - key: PORT
+        value: "8000"      # Porter la valeur entre guillemets est recommandé
+    healthCheckPath: /health

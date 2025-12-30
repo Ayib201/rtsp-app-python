@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  rtsp-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "9000:8000"
+    environment:
+      - PORT=8000
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    volumes:
+      - ./server.py:/app/server.py
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
